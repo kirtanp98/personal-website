@@ -13,7 +13,7 @@
     </nav>
 
     <button type="button" class="pill cursor-pointer" (click)="toggleTheme()">
-      {{ isDark() ? 'Light' : 'Dark' }}
+      {{ isDark() ? 'Light Mode' : 'Dark Mode' }}
     </button>
   </header>
 
@@ -26,7 +26,7 @@
           I am {{ profile.name }}, a product-focused engineer building fast, reliable interfaces and real-time systems.
         </p>
 
-        <div class="contact-row">
+        <div class="contact-row meta-row">
           <a [href]="'mailto:' + profile.email" class="no-underline">{{ profile.email }}</a>
         </div>
 
@@ -37,9 +37,10 @@
       </div>
 
       <div class="panel">
+        <p class="panel-kicker">Live System</p>
         <p class="panel-title">{{ profile.title }}</p>
         <p class="m-0 muted">Building with Angular, GraphQL, Kafka, and thoughtful UX systems that feel polished under real load.</p>
-        <div class="contact-row">
+        <div class="contact-row meta-row">
           @for (link of socialLinks; track link.label) {
             <a [href]="link.url" target="_blank" rel="noopener" class="no-underline">{{ link.label }}</a>
           }
@@ -64,7 +65,7 @@
                   <div>
                     <h3 class="item-title">{{ item.title }}</h3>
                     @if (item.subtitle) {
-                      <p class="item-subtitle">{{ item.subtitle }}</p>
+                      <p class="item-subtitle meta-copy">{{ item.subtitle }}</p>
                     }
                   </div>
 

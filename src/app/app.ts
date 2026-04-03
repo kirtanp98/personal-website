@@ -51,7 +51,7 @@ export class App {
     { label: 'Portfolio', url: 'https://www.kirtanpatel.me' }
   ];
 
-  readonly sectionPalette = ['petal', 'lilac', 'sky', 'violet', 'plum'];
+  readonly sectionPalette = ['cyan', 'blue', 'teal', 'steel', 'ice'];
 
   readonly sections: PortfolioSection[] = [
     {
@@ -207,24 +207,24 @@ export class App {
   cardAccentColor(index: number): string {
     const accent = this.sectionPalette[index % this.sectionPalette.length];
     switch (accent) {
-      case 'petal':
-        return 'color-mix(in oklab, var(--rose) 75%, #eb9fc6 25%)';
-      case 'lilac':
-        return '#c89ef5';
-      case 'sky':
-        return '#71bef6';
-      case 'violet':
-        return '#9f84f8';
-      case 'plum':
-        return '#f99ba5';
+      case 'cyan':
+        return 'color-mix(in oklab, var(--accent) 74%, white 26%)';
+      case 'blue':
+        return '#56a8ff';
+      case 'teal':
+        return '#37e1cf';
+      case 'steel':
+        return '#7eb7d8';
+      case 'ice':
+        return '#b7ecff';
       default:
-        return 'color-mix(in oklab, var(--rose) 75%, #eb9fc6 25%)';
+        return 'color-mix(in oklab, var(--accent) 70%, var(--accent-bright) 30%)';
     }
   }
 
   private getInitialTheme(): 'light' | 'dark' {
     if (typeof window === 'undefined') {
-      return 'light';
+      return 'dark';
     }
 
     const storedTheme = this.getStoredTheme();
@@ -236,12 +236,14 @@ export class App {
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    return 'light';
+    return 'dark';
   }
 
   private applyTheme(theme: 'light' | 'dark'): void {
     this.document.documentElement.classList.toggle('dark', theme === 'dark');
+    this.document.documentElement.classList.toggle('light', theme === 'light');
     this.document.body.classList.toggle('dark', theme === 'dark');
+    this.document.body.classList.toggle('light', theme === 'light');
     this.document.documentElement.style.colorScheme = theme;
 
     this.setStoredTheme(theme);
